@@ -1,0 +1,153 @@
+
+/* =========================================
+   ACTIVITY QUESTION
+========================================= */
+
+/* Pregunta */
+.sd-question {
+  padding: 28px;
+  margin-bottom: 20px;
+  border: 3px solid var(--accent-soft, #e1f0e5);
+  border-radius: 24px;
+  background: #fff;
+  animation: sd-question-in 0.25s ease-out;
+}
+
+.sd-question h3 {
+  margin: 0;
+  color: #28352c;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+/* Animación de entrada */
+@keyframes sd-question-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Imagen */
+.sd-question__image,
+.sd-option img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 12px;
+}
+
+/* Opciones */
+.sd-question__options {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sd-option,
+.sd-question__options label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.sd-option:hover {
+  border-color: var(--accent, #3b7d52);
+  transform: translateY(-2px);
+}
+
+.sd-option.is-selected {
+  border-color: var(--accent, #3b7d52);
+  background: var(--accent-soft, #e1f0e5);
+}
+
+.sd-option input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent, #3b7d52);
+}
+
+/* Respuesta escrita */
+.sd-question textarea {
+  width: 100%;
+  min-height: 90px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sd-question textarea:focus,
+.sd-match__row select:focus {
+  border-color: var(--accent, #3b7d52);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-soft, #e1f0e5);
+}
+
+/* Relacionar */
+.sd-match {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.sd-match__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.sd-match__row select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sd-match__word {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft, #e1f0e5);
+  color: #28352c;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .sd-question {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .sd-question h3 {
+    font-size: 20px;
+  }
+
+  .sd-match__row {
+    grid-template-columns: 1fr;
+  }
+}

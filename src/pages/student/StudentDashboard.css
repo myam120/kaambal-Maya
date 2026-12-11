@@ -1,0 +1,121 @@
+
+/*  STUDENT DASHBOARD */
+
+.sd-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, #fff3d1 0, transparent 35%),
+    radial-gradient(circle at 100% 20%, #d7f4f2 0, transparent 35%),
+    #f6faf4;
+}
+
+/* Contenido principal */
+.sd-main {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+/* Estados vacíos */
+.sd-empty {
+  padding: 34px 24px;
+  border: 3px dashed #cfe0ca;
+  border-radius: 22px;
+  background: #fff;
+  text-align: center;
+}
+
+.sd-empty > span {
+  font-size: 44px;
+}
+
+.sd-empty h4 {
+  margin: 10px 0 6px;
+  color: #28352c;
+  font-size: 19px;
+}
+
+.sd-empty p {
+  max-width: 460px;
+  margin: 0 auto;
+  color: #5f6d62;
+  line-height: 1.55;
+}
+
+/* Mensajes */
+.sd-message {
+  margin: 22px 0;
+  color: #5f6d62;
+}
+
+.sd-error {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border: 1px solid #edc7c3;
+  border-radius: 14px;
+  background: #fff5f4;
+  color: #963c35;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sd-success {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border: 1px solid #b8dfc2;
+  border-radius: 14px;
+  background: #effaf1;
+  color: #25643a;
+  line-height: 1.5;
+}
+
+/* Secciones pendientes */
+.sd-section-placeholder {
+  padding: 35px;
+  border: 1px solid #e6ede5;
+  border-radius: 22px;
+  background: white;
+}
+
+.sd-section-placeholder h2 {
+  margin-top: 0;
+  color: #31583f;
+}
+
+.sd-section-placeholder p {
+  color: #718075;
+  line-height: 1.7;
+}
+
+/* Accesibilidad */
+.sd-nav__item:focus-visible,
+.sd-home-card:focus-visible,
+.sd-home__button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 4px;
+}
+
+/* Interacción en dispositivos táctiles */
+@media (hover: none) {
+  .sd-home-card:hover,
+  .sd-topic-card:hover {
+    transform: none;
+  }
+}
+
+/* Responsive general */
+@media (max-width: 850px) {
+  .sd-main {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .sd-main {
+    padding: 18px 14px 44px;
+  }
+
+  .sd-page--with-nav .sd-main {
+    padding-bottom: 96px;
+  }
+}

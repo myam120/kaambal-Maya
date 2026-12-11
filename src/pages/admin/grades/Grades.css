@@ -1,0 +1,485 @@
+
+.grades-page {
+  width: 100%;
+  color: #28352c;
+}
+
+.grades-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.grades-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #66836b;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.grades-header h1 {
+  margin: 0;
+  color: #31583f;
+  font-size: 30px;
+}
+
+.grades-header p {
+  margin: 9px 0 0;
+  color: #778078;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.grades-refresh-button,
+.grades-retry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 10px;
+  background: #31583f;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.grades-refresh-button:hover,
+.grades-retry-button:hover {
+  background: #244631;
+  transform: translateY(-1px);
+}
+
+.grades-refresh-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.grades-refresh-button span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.grades-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.grades-summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 18px;
+  border: 1px solid #e9eee7;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(40, 53, 44, 0.035);
+}
+
+.grades-summary-card span {
+  color: #758075;
+  font-size: 13px;
+}
+
+.grades-summary-card strong {
+  color: #31583f;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.grades-panel {
+  overflow: hidden;
+  border: 1px solid #e9eee7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(40, 53, 44, 0.035);
+}
+
+.grades-panel-heading {
+  padding: 23px 24px 17px;
+}
+
+.grades-panel-heading h2 {
+  margin: 0;
+  color: #28352c;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.grades-panel-heading p {
+  margin: 6px 0 0;
+  color: #879087;
+  font-size: 0.85rem;
+}
+
+.grades-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px 20px;
+}
+
+.grades-search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 230px;
+  min-width: 180px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e1e8df;
+  border-radius: 9px;
+  background: #fbfcfa;
+}
+
+.grades-search span {
+  margin-right: 8px;
+  color: #829083;
+  font-size: 1.25rem;
+}
+
+.grades-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #28352c;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.grades-search input::placeholder {
+  color: #a0a9a0;
+}
+
+.grades-filters select {
+  min-height: 42px;
+  max-width: 190px;
+  padding: 0 30px 0 11px;
+  border: 1px solid #e1e8df;
+  border-radius: 9px;
+  outline: none;
+  background: #fbfcfa;
+  color: #4d5b50;
+  font: inherit;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.grades-filters select:focus,
+.grades-search:focus-within {
+  border-color: #7b9b7e;
+  box-shadow: 0 0 0 3px rgba(88, 130, 91, 0.1);
+}
+
+.grades-clear-button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #edf3ec;
+  color: #31583f;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.grades-clear-button:hover {
+  background: #dfeadd;
+}
+
+.grades-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid #edf0eb;
+}
+
+.grades-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.grades-table thead {
+  background: #f7f9f5;
+}
+
+.grades-table th {
+  padding: 14px 15px;
+  color: #758176;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.grades-table td {
+  padding: 15px;
+  border-top: 1px solid #eff2ed;
+  color: #566158;
+  font-size: 0.83rem;
+  vertical-align: middle;
+}
+
+.grades-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.grades-table tbody tr:hover {
+  background: #fafcf9;
+}
+
+.grades-student-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.grades-student-cell strong {
+  color: #35453a;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.grades-student-cell small {
+  color: #929b92;
+  font-size: 0.73rem;
+}
+
+.grades-group {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #eef3ec;
+  color: #42644a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grades-activity-title {
+  display: block;
+  max-width: 190px;
+  color: #405246;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.grades-level {
+  color: #647568;
+  font-size: 0.8rem;
+}
+
+.grades-score-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.grades-score-cell strong {
+  color: #31583f;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.grades-score-cell small {
+  color: #929b92;
+  font-size: 0.72rem;
+}
+
+.grades-result {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 0.73rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.grades-result.is-approved {
+  background: #e7f3e8;
+  color: #397348;
+}
+
+.grades-result.is-not-approved {
+  background: #fff0e9;
+  color: #b65d3f;
+}
+
+.grades-date {
+  min-width: 135px;
+  color: #778078 !important;
+  font-size: 0.77rem !important;
+  white-space: nowrap;
+}
+
+.grades-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 22px;
+  border-top: 1px solid #edf0eb;
+  color: #849084;
+  font-size: 0.78rem;
+}
+
+.grades-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.grades-message > span {
+  margin-bottom: 12px;
+  font-size: 2.1rem;
+}
+
+.grades-message h3 {
+  margin: 0;
+  color: #3c4d40;
+  font-size: 1rem;
+}
+
+.grades-message p {
+  max-width: 450px;
+  margin: 9px 0 0;
+  color: #899389;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.grades-message--error h3 {
+  color: #a64e3d;
+}
+
+.grades-message--error p {
+  color: #a56c60;
+}
+
+.grades-message .grades-retry-button,
+.grades-message .grades-clear-button {
+  margin-top: 18px;
+}
+
+.grades-loading-icon {
+  animation: grades-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes grades-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 1100px) {
+  .grades-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grades-filters select {
+    flex: 1 1 150px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .grades-header {
+    align-items: flex-start;
+  }
+
+  .grades-refresh-button {
+    min-width: 42px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+
+  .grades-summary {
+    gap: 8px;
+  }
+
+  .grades-summary-card {
+    align-items: center;
+    gap: 4px;
+    padding: 12px 6px;
+    text-align: center;
+  }
+
+  .grades-summary-card span {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .grades-summary-card strong {
+    font-size: 1.2rem;
+  }
+
+  .grades-panel-heading {
+    padding: 19px 16px 14px;
+  }
+
+  .grades-filters {
+    padding: 0 16px 17px;
+  }
+
+  .grades-search {
+    flex-basis: 100%;
+  }
+
+  .grades-filters select {
+    flex-basis: calc(50% - 5px);
+    min-width: 0;
+    font-size: 0.77rem;
+  }
+
+  .grades-table-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 420px){
+  .grades-summary {
+    gap: 5px;
+  }
+
+  .grades-summary-card span {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 390px) {
+  .grades-header {
+    flex-direction: column;
+  }
+
+  .grades-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grades-filters select {
+    flex-basis: 100%;
+  }
+}

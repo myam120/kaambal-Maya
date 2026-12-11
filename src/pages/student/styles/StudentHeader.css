@@ -1,0 +1,200 @@
+/* StudentHeader.css */
+.sd-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgb(255 255 255 / 92%);
+  border-bottom: 3px solid #f59e0b;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgb(49 88 63 / 8%);
+}
+
+.sd-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1120px, 100%);
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sd-header__logo {
+  display: block;
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.sd-header__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sd-header__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #ef6a4a);
+  color: #fff;
+  font-weight: 800;
+}
+
+.sd-header__name {
+  color: #28352c;
+  font-weight: 700;
+}
+
+.sd-logout {
+  padding: 9px 16px;
+  border: 2px solid #31583f;
+  border-radius: 999px;
+  background: #fff;
+  color: #31583f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sd-logout:hover {
+  background: #31583f;
+  color: #fff;
+}
+
+/* Navegación principal */
+.sd-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sd-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 13px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #4A808A;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sd-nav__item:hover {
+  background: #edf5ed;
+  color: #4A808A;
+}
+
+.sd-nav__item.is-active {
+  background: #e5f2e8;
+  color: #1E535C;
+}
+
+.sd-nav__icon {
+  flex-shrink: 0;
+}
+
+  .sd-nav__item.is-active .sd-nav__icon {
+    transform: translateY(-1px);
+  }
+
+/* Responsive */
+@media (max-width: 850px) {
+  .sd-header__inner {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 72px;
+    padding: 12px 18px;
+  }
+
+  .sd-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    overflow-x: auto;
+  }
+
+  .sd-nav__item {
+    white-space: nowrap;
+  }
+}
+
+/* Móvil: menú abajo */
+@media (max-width: 640px) {
+  .sd-header {
+    backdrop-filter: none; /* necesario para que position: fixed funcione */
+    background: #fff;
+  }
+
+  .sd-header__inner {
+    flex-wrap: nowrap;
+    height: 64px;
+    min-height: 0;
+    padding: 0 14px;
+  }
+
+  .sd-header__logo {
+    height: 42px;
+  }
+
+  .sd-header__name {
+    display: none;
+  }
+
+  .sd-logout {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  /* Barra de navegación inferior */
+  .sd-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    order: 0;
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    justify-content: normal;
+    overflow: visible;
+
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid #e6ede5;
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 6%);
+  }
+
+  .sd-nav__item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .sd-nav__icon {
+    flex-shrink: 0;
+  }
+
+  .sd-nav__label {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+}

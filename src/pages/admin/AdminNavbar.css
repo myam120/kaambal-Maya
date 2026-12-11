@@ -1,0 +1,236 @@
+.admin-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid #e4e9df;
+  box-shadow: 0 2px 12px #28352c0d;
+}
+
+.admin-navbar__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: min(1180px, 100%);
+  height: 68px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Logo */
+.admin-navbar__brand {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.admin-navbar__brand img {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Menú (escritorio) */
+.admin-navbar__menu {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-navbar__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #4a5a4e;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.admin-navbar__link:hover {
+  background: #eef3e8;
+  color: #31583f;
+}
+
+.admin-navbar__link.is-active {
+  background: #e7efe2;
+  color: #31583f;
+  font-weight: 600;
+}
+
+/* Usuario */
+.admin-navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-navbar__user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-navbar__user-info div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.admin-navbar__user-info strong {
+  font-size: 14px;
+  color: #28352c;
+}
+
+.admin-navbar__user-info small {
+  font-size: 12px;
+  color: #6d796f;
+}
+
+.admin-navbar__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #31583f;
+  color: #fff;
+  font-weight: 600;
+}
+
+.admin-navbar__logout {
+  padding: 9px 14px;
+  border: 1px solid #d8dfd5;
+  border-radius: 10px;
+  background: #fff;
+  color: #31583f;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.admin-navbar__logout:hover {
+  background: #f5f7f2;
+}
+
+/* Botón hamburguesa (oculto en escritorio) */
+.admin-navbar__burger {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #d8dfd5;
+  border-radius: 10px;
+  background: #fff;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.admin-navbar__burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #31583f;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.admin-navbar__burger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.admin-navbar__burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.admin-navbar__burger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Móvil y tablet pequeña */
+@media (max-width: 860px) {
+  .admin-navbar__inner {
+    padding: 0 16px;
+  }
+
+  .admin-navbar__burger {
+    display: flex;
+  }
+
+  .admin-navbar__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 16px 16px;
+    background: #fff;
+    border-bottom: 1px solid #e4e9df;
+    box-shadow: 0 16px 24px #28352c14;
+
+    /* oculto por defecto */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+  }
+
+  .admin-navbar__menu.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .admin-navbar__links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .admin-navbar__link {
+    width: 100%;
+    padding: 13px 12px;
+    font-size: 16px;
+  }
+
+  .admin-navbar__user {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #e4e9df;
+  }
+
+  .admin-navbar__logout {
+    width: 100%;
+    padding: 12px;
+  }
+}

@@ -1,0 +1,160 @@
+/* =========================================
+   ACTIVITY NAVIGATION
+========================================= */
+
+.sd-player__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.sd-player__nav small,
+.sd-nav-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #718075;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.sd-nav-message svg {
+  flex-shrink: 0;
+  color: #d69a32;
+}
+
+.sd-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  margin-top: 0;
+  padding: 12px 23px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--accent, #31583f);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgb(49 88 63 / 14%);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sd-nav-button svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+  transition: transform 0.2s ease;
+}
+
+.sd-nav-button:hover:not(:disabled) {
+  background: #24452f;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgb(49 88 63 / 20%);
+}
+
+.sd-nav-button:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.sd-nav-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.sd-player__nav-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.sd-nav-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border: 1px solid var(--accent, #31583f);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--accent, #31583f);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sd-nav-back svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  transition: transform 0.2s ease;
+}
+
+.sd-nav-back:hover:not(:disabled) {
+  background: var(--accent, #31583f);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.sd-nav-back:hover:not(:disabled) svg {
+  transform: translateX(-3px);
+}
+
+.sd-nav-back:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sd-player__nav button:focus-visible {
+  outline: 3px solid var(--accent, #31583f);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .sd-player__nav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .sd-player__nav-end {
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .sd-nav-button,
+  .sd-nav-back {
+    width: 100%;
+  }
+
+  .sd-nav-message {
+    justify-content: center;
+    text-align: center;
+  }
+}

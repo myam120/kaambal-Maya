@@ -1,0 +1,154 @@
+/* StudentHero.css */
+.sd-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 190px;
+  padding: 32px 38px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(255, 255, 255, 0.75),
+      transparent 28%
+    ),
+    linear-gradient(
+      125deg,
+      #d9f3f5 0%,
+      #c7edf0 55%,
+      #b8e6e8 100%
+    );
+  border: 1px solid #c5e8e9;
+  border-radius: 27px;
+  box-shadow: 0 8px 25px rgba(31, 112, 117, 0.06);
+}
+
+.sd-hero::before,
+.sd-hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 12%);
+  pointer-events: none;
+}
+
+.sd-hero::before {
+  top: -60px;
+  right: 120px;
+  width: 180px;
+  height: 180px;
+}
+
+.sd-hero::after {
+  bottom: -70px;
+  left: 35%;
+  width: 150px;
+  height: 150px;
+}
+
+.sd-hero__text {
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sd-hero__eyebrow {
+  color: #6b9273;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0 0 12px;
+}
+  
+.sd-hero h2 {
+  margin: 0 0 8px;
+  margin-top: 5px;
+  font-size: clamp(26px, 4vw, 28px);
+}
+
+.sd-hero p {
+  text-align: center;
+  max-width: 590px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 0.95;
+  color: #52727a;
+}
+
+.topic-hero-image {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: clamp(160px, 26vw, 290px);
+  height: clamp(140px, 20vw, 150px);
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(31, 112, 117, 0.12);
+}
+
+@keyframes sd-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 860px) {
+  .sd-hero {
+    padding: 25px 30px;
+    gap: 20px;
+  }
+
+  .sd-hero h2 {
+    font-size: 24px;
+  }
+
+  .sd-hero p {
+    font-size: 14px;
+  }
+
+  .topic-hero-image {
+    width: 150px;
+    height: 115px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sd-hero {
+    flex-direction: column;
+    align-items: center;
+    padding: 22px 3px;
+    gap: 16px;
+    border-radius: 22px;
+  }
+
+  .sd-hero__eyebrow {
+    margin-bottom: 12px;
+    font-size: 9px;
+  }
+
+  .sd-hero h2 {
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
+
+  .sd-hero p {
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  .topic-hero-image {
+    width: 100%;
+    max-width: 280px;
+    height: 150px;
+    align-self: center;
+  }
+}

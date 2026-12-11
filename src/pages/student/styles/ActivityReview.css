@@ -1,0 +1,334 @@
+
+/* =========================================
+   ACTIVITY REVIEW
+========================================= */
+
+.sd-review {
+  display: grid;
+  gap: 24px;
+}
+
+.sd-review .sd-result {
+  margin-bottom: 0;
+}
+
+/* Sección de revisión */
+.sd-review__section {
+  padding: 26px;
+  border: 3px solid var(--accent-soft, #e1f0e5);
+  border-radius: 24px;
+  background: #fff;
+}
+
+/* Encabezado */
+.sd-review__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 2px dashed #e1ebdd;
+}
+
+.sd-review__header h2 {
+  margin: 10px 0 6px;
+  color: #28352c;
+  font-size: 24px;
+}
+
+.sd-review__header p {
+  margin: 0;
+  color: #5f6d62;
+  line-height: 1.5;
+}
+
+/* Resumen */
+.sd-review__summary {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 86px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--accent-soft, #e1f0e5);
+  text-align: center;
+}
+
+.sd-review__summary strong {
+  color: var(--accent, #3b7d52);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.sd-review__summary span {
+  margin-top: 4px;
+  color: #28352c;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Lista */
+.sd-review__list {
+  display: grid;
+  gap: 18px;
+}
+
+/* Tarjeta de pregunta */
+.sd-review-card {
+  padding: 22px;
+  border: 2px solid #e5e7eb;
+  border-left-width: 10px;
+  border-radius: 20px;
+  background: #fff;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.sd-review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgb(0 0 0 / 8%);
+}
+
+/* Estados de respuesta */
+.sd-review-card--correct {
+  border-color: #b9e4c8;
+  border-left-color: #22a35a;
+  background: linear-gradient(180deg, #f4fcf6, #fff 60%);
+}
+
+.sd-review-card--partial {
+  border-color: #f3d58a;
+  border-left-color: #f59e0b;
+  background: linear-gradient(180deg, #fffaec, #fff 60%);
+}
+
+.sd-review-card--incorrect {
+  border-color: #f2c0ba;
+  border-left-color: #dc3d32;
+  background: linear-gradient(180deg, #fff5f3, #fff 60%);
+}
+
+/* Encabezado de tarjeta */
+.sd-review-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sd-review-card__number {
+  color: #5f6d62;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.sd-review-card__status {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sd-review-card__status.correct {
+  background: #dcf5e4;
+  color: #1b6b3c;
+}
+
+.sd-review-card__status.partial {
+  background: #fff0c9;
+  color: #8a5a00;
+}
+
+.sd-review-card__status.incorrect {
+  background: #ffe1dd;
+  color: #b42318;
+}
+
+/* Pregunta */
+.sd-review-card__question {
+  margin: 0 0 18px;
+  color: #28352c;
+  font-size: 20px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Respuestas */
+.sd-review-card__answer {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 80%);
+  border: 1px solid #e8ece6;
+}
+
+.sd-review-card__answer h4 {
+  margin: 0 0 8px;
+  color: #5f6d62;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.sd-review-card__text {
+  margin: 0;
+  color: #28352c;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sd-review-card--incorrect
+.sd-review-card__answer:first-of-type
+.sd-review-card__text {
+  color: #b42318;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.sd-review-card__text--correct {
+  color: #1b6b3c;
+}
+
+.sd-review-card__empty {
+  margin: 0;
+  color: #8a948c;
+  font-style: italic;
+}
+
+/* Parejas */
+.sd-review-pairs {
+  display: grid;
+  gap: 8px;
+}
+
+.sd-review-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.sd-review-pair.is-correct {
+  border-color: #b9e4c8;
+  background: #effaf1;
+  color: #1b6b3c;
+}
+
+.sd-review-pair.is-incorrect {
+  border-color: #f2c0ba;
+  background: #fff1ef;
+  color: #b42318;
+}
+
+.sd-review-pair__arrow {
+  color: #8a948c;
+  font-weight: 800;
+}
+
+.sd-review-pair__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sd-review-pair.is-correct .sd-review-pair__icon {
+  background: #22a35a;
+}
+
+.sd-review-pair.is-incorrect .sd-review-pair__icon {
+  background: #dc3d32;
+}
+
+/* Puntos */
+.sd-review-card__points {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px dashed #d9e2d5;
+  color: #5f6d62;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sd-review-card__points strong {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft, #e1f0e5);
+  color: #28352c;
+  font-size: 16px;
+}
+
+/* Botón regresar */
+.sd-review__back {
+  justify-self: center;
+  margin-top: 0;
+  padding: 14px 30px;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .sd-review__section {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .sd-review__header {
+    align-items: flex-start;
+  }
+
+  .sd-review__header h2 {
+    font-size: 20px;
+  }
+
+  .sd-review__summary {
+    min-width: 70px;
+    padding: 10px 12px;
+  }
+
+  .sd-review-card {
+    padding: 16px 14px;
+  }
+
+  .sd-review-card__question {
+    font-size: 18px;
+  }
+
+  .sd-review-pair {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+
+  .sd-review-pair__arrow {
+    display: none;
+  }
+
+  .sd-review-pair span:nth-child(2) {
+    grid-column: 1;
+  }
+
+  .sd-review__back {
+    width: 100%;
+  }
+}

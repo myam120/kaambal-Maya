@@ -1,0 +1,91 @@
+
+/* =========================================
+   ACTIVITY PROGRESS
+========================================= */
+
+.sd-progress {
+  margin-bottom: 18px;
+}
+
+.sd-progress__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #28352c;
+  font-size: 15px;
+}
+
+.sd-progress__top span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft, #e1f0e5);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Barra de progreso */
+.sd-progress__bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6eee3;
+}
+
+.sd-progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent, #3b7d52), #fbbf24);
+  transition: width 0.35s ease;
+}
+
+/* Mapa de preguntas */
+.sd-qmap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sd-qmap__dot {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 2px solid #d9e2d5;
+  border-radius: 50%;
+  background: #fff;
+  color: #5f6d62;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.sd-qmap__dot:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #3b7d52);
+}
+
+.sd-qmap__dot.is-answered {
+  border-color: var(--accent, #3b7d52);
+  background: var(--accent-soft, #e1f0e5);
+  color: #28352c;
+}
+
+.sd-qmap__dot.is-current {
+  border-color: var(--accent, #3b7d52);
+  background: var(--accent, #3b7d52);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--accent-soft, #e1f0e5);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .sd-qmap__dot {
+    width: 34px;
+    height: 34px;
+  }
+}
