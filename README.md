@@ -1,20 +1,39 @@
-<<<<<<< HEAD
-# React + Vite
+# Kaambal Maya
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma web educativa para el aprendizaje de la lengua y la cultura maya.
 
-Currently, two official plugins are available:
+## Objetivo:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Promover el aprendizaje de la lengua maya mediante recursos digitales, actividades interactivas y contenido cultural.
 
-## React Compiler
+## Funcionalidades:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Módulo del estudiante
 
-## Expanding the ESLint configuration
+- Acceso mediante credenciales proporcionadas por el administrador.
+- Acceso como invitado.
+- Aprendizaje organizado por temas.
+- Niveles básico, intermedio y avanzado.
+- Actividades y evaluaciones interactivas.
+- Vocabulario maya con traducciones.
+- Contenido cultural e histórico.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# kaambal-Maya
->>>>>>> 6ab09f05845aed24c2063507fb70eb6d66af237c
+### Módulo de administración
+
+- Gestión de estudiantes.
+- Organización de grupos.
+- Administración de temas.
+- Creación y edición de actividades.
+- Gestión de vocabulario.
+- Administración de artículos culturales.
+- Consulta de calificaciones.
+- Generación de reportes PDF.
+
+## Tecnologías:
+
+- React
+- Vite
+- JavaScript
+- CSS
+- Supabase
+- PostgreSQL
