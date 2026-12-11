@@ -5,13 +5,16 @@ export default function LevelSelector({
   selectedLevel,
   onChangeLevel,
   savingLevel,
+  guestMode = false,
 }) {
   return (
     <section className="sd-block">
       <h3>Elige tu nivel</h3>
 
       <p>
-        Puedes tener un nivel distinto en cada tema.
+        {guestMode
+          ? 'Selecciona el nivel de las actividades que quieres probar.'
+          : 'Puedes tener un nivel distinto en cada tema.'}
       </p>
 
       <div className="sd-levels">
@@ -43,7 +46,7 @@ export default function LevelSelector({
               <strong>{level.name}</strong>
 
               {active && (
-                <small>✓ Elegido</small>
+                 <small>{guestMode ? '✓ Seleccionado' : '✓ Elegido'}</small>
               )}
             </button>
           );

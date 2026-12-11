@@ -16,6 +16,7 @@ export default function TopicDetail({
   startingActivityId,
   onStartActivity,
   onBack,
+  guestMode = false,
 }) {
   const theme = getTopicTheme(topic);
 
@@ -47,15 +48,14 @@ export default function TopicDetail({
           <line x1="19" y1="12" x2="5" y2="12" />
           <polyline points="12 19 5 12 12 5" />
         </svg>
-
-        Volver a mis temas
+       {guestMode ? 'Volver a los temas' : 'Volver a mis temas'}
       </button>
 
       {/* Encabezado del tema */}
       <div className="sd-topic__banner">
         <div className="sd-topic__banner-content">
           <span className="sd-topic__eyebrow">
-            MI RUTA DE APRENDIZAJE
+            {guestMode ? 'COMIENZA TU EXPLORACIÓN' : 'MI RUTA DE APRENDIZAJE'}
           </span>
 
           <h2>{topic.title}</h2>
@@ -86,12 +86,13 @@ export default function TopicDetail({
       <div className="sd-topic__section-heading">
         <div>
           <span className="sd-topic__section-eyebrow">
-            TU PROGRESO
+             {guestMode ? 'SU PROGRESO' : 'TU PROGRESO'}
           </span>
           <h3>Elige tu nivel</h3>
           <p>
-            Aprende a tu propio ritmo. Puedes elegir un nivel diferente
-            para cada tema.
+            {guestMode
+              ? 'Elige un nivel para ver las actividades disponibles.'
+              : 'Aprende a tu propio ritmo. Puedes elegir un nivel diferente para cada tema.'}
           </p>
         </div>
 
@@ -102,6 +103,7 @@ export default function TopicDetail({
         selectedLevel={selectedLevel}
         onChangeLevel={onChangeLevel}
         savingLevel={savingLevel}
+        guestMode={guestMode}
       />
 
       {/* Actividades */}
@@ -110,7 +112,7 @@ export default function TopicDetail({
           <span className="sd-topic__section-eyebrow">
             ¡ES HORA DE PRACTICAR!
           </span>
-          <h3>Tus actividades</h3>
+          <h3>{guestMode ? 'Actividades del nivel' : 'Tus actividades'}</h3>
           <p>
             Pon a prueba lo que has aprendido.
           </p>
