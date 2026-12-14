@@ -1,3 +1,4 @@
+// ActivityList.jsx
 import { BookOpen } from 'lucide-react';
 import {
   ACTIVITY_ICONS,

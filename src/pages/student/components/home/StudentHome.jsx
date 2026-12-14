@@ -150,7 +150,7 @@ export default function StudentHome({
           <article className="sd-home__stat sd-home__stat--topics">
             <div>
               <strong>{totalTopics}</strong>
-              <span>{isGuest ? 'Temas disponibles' : 'Actividades disponibles'}</span>
+              <span>{isGuest ? 'Actividades disponibles' : 'Actividades disponibles'}</span>
             </div>
           </article>
 

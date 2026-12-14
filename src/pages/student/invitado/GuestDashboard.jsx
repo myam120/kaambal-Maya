@@ -1,3 +1,4 @@
+// GuestDashboard.jsx
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../../../services/supabase';
 
@@ -73,9 +74,20 @@ export default function GuestDashboard({ onExit }) {
           }),
         ]);
 
+        console.log('TEMAS:', topicsData);
+        console.log('ERROR TEMAS:', topicsQueryError);
+
+        console.log('NIVELES:', levelsData);
+        console.log('ERROR NIVELES:', levelsQueryError);
+
         if (cancelled) return;
 
         if (topicsQueryError || levelsQueryError || levelsData?.error) {
+          console.error('ERROR AL CARGAR CONTENIDO:', {
+            topicsQueryError,
+            levelsQueryError,
+            levelsData,
+          });
           setError('No se pudieron cargar los temas. Intenta de nuevo más tarde.');
           setTopics([]);
           setLevels([]);
@@ -537,15 +549,6 @@ export default function GuestDashboard({ onExit }) {
             />
 
             <section className="guest-topic-lessons">
-              <div className="sd-topic__section-heading">
-                <div>
-                  <span className="sd-topic__section-eyebrow">
-                    CONTENIDO DE CONSULTA
-                  </span>
-                  <h3>Lecciones del tema</h3>
-                </div>
-              </div>
-
               {lessonsError ? (
                 <div className="sd-error" role="status">
                   {lessonsError}
@@ -579,7 +582,6 @@ export default function GuestDashboard({ onExit }) {
                 </div>
               ) : (
                 <p className="sd-message">
-                  Aún no hay lecciones públicas para este tema.
                 </p>
               )}
             </section>
@@ -592,8 +594,7 @@ export default function GuestDashboard({ onExit }) {
       </main>
 
       <footer className="guest-footer">
-        Modo invitado: puedes explorar y calificar tus actividades, pero tu
-        progreso y puntaje no se guardan.
+        Modo invitado
       </footer>
     </div>
   );

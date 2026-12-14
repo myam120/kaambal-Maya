@@ -40,11 +40,6 @@ Deno.serve(async (req) => {
   }
 
   const authorization = req.headers.get("Authorization");
-
-  if (!authorization?.startsWith("Bearer ")) {
-    return respond({ error: "Debes iniciar sesión." }, 401);
-  }
-
   const url = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -56,14 +51,6 @@ Deno.serve(async (req) => {
     );
   }
 
-  const userClient = createClient(url, anonKey, {
-    global: { headers: { Authorization: authorization } },
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
-
   const adminClient = createClient(url, serviceKey, {
     auth: {
       persistSession: false,
@@ -72,51 +59,191 @@ Deno.serve(async (req) => {
   });
 
   try {
-    // 1. Verificar la sesión.
-    const {
-      data: { user },
-      error: authError,
-    } = await userClient.auth.getUser();
-
-    if (authError || !user) {
-      return respond({ error: "Tu sesión no es válida." }, 401);
-    }
-
-    // 2. Verificar el perfil del alumno.
-    const { data: profile, error: profileError } = await adminClient
-      .from("profiles")
-      .select("id, role_id, active")
-      .eq("id", user.id)
-      .single();
-
-    if (profileError || !profile) {
-      return respond({ error: "No se encontró tu perfil." }, 403);
-    }
-
-    if (!profile.active) {
-      return respond({ error: "Tu cuenta está desactivada." }, 403);
-    }
-
-    const { data: role, error: roleError } = await adminClient
-      .from("roles")
-      .select("name")
-      .eq("id", profile.role_id)
-      .single();
-
-    if (roleError || role?.name !== "alumno") {
-      return respond(
-        { error: "Solo los alumnos pueden realizar actividades." },
-        403,
-      );
-    }
-
-    // 3. Leer la solicitud.
+    
     const body = await req.json();
     const { action } = body;
+    const guestAction = [
+      "guest-levels",
+      "guest-activities",
+      "guest-questions",
+      "guest-submit",
+    ].includes(action);
+    let user: { id: string } | null = null;
+
+    if (!guestAction) {
+      if (!authorization?.startsWith("Bearer ")) {
+        return respond({ error: "Debes iniciar sesión." }, 401);
+      }
+
+      const userClient = createClient(url, anonKey, {
+        global: { headers: { Authorization: authorization } },
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+        },
+      });
+
+       const {
+        data: { user: authenticatedUser },
+        error: authError,
+      } = await userClient.auth.getUser();
+      if (authError || !authenticatedUser) {
+        return respond({ error: "Tu sesión no es válida." }, 401);
+      }
+      const { data: profile, error: profileError } = await adminClient
+        .from("profiles")
+        .select("id, role_id, active")
+        .eq("id", authenticatedUser.id)
+        .single();
+      if (profileError || !profile) {
+        return respond({ error: "No se encontró tu perfil." }, 403);
+      }
+      if (!profile.active) {
+        return respond({ error: "Tu cuenta está desactivada." }, 403);
+      }
+      const { data: role, error: roleError } = await adminClient
+        .from("roles")
+        .select("name")
+        .eq("id", profile.role_id)
+        .single();
+      if (roleError || role?.name !== "alumno") {
+        return respond(
+          { error: "Solo los alumnos pueden realizar actividades." },
+          403,
+        );
+      }
+      user = authenticatedUser;
+    }
+
+     if (action === "guest-levels") {
+      const { data: levels, error: levelsError } = await adminClient
+        .from("levels")
+        .select("id, name, sort_order")
+        .order("sort_order", { ascending: true });
+      if (levelsError) {
+        return respond({ error: "No se pudieron cargar los niveles." }, 500);
+      }
+      return respond({ levels: levels ?? [] });
+    }    
+
+      if (action === "guest-activities") {
+        const { topicId, levelId } = body;
+
+    if (!isPositiveId(topicId) || !isPositiveId(levelId)) {
+        return respond({ error: "El tema o nivel no es válido." }, 400);
+      }
+      const { data: topic, error: topicError } = await adminClient
+        .from("topics")
+        .select("id")
+        .eq("id", topicId)
+        .eq("active", true)
+        .single();
+      if (topicError || !topic) {
+        return respond({ error: "El tema no existe o no está disponible." }, 404);
+      }
+      const { data: activities, error: activitiesError } = await adminClient
+        .from("activities")
+        .select(`
+          id,
+          title,
+          instructions,
+          info_before_activity,
+          time_limit_seconds,
+          passing_score,
+          activity_types (
+            code,
+            description
+          )
+        `)
+        .eq("topic_id", topicId)
+        .eq("level_id", levelId)
+        .eq("published", true)
+        .order("created_at", { ascending: false });
+      if (activitiesError) {
+        return respond({ error: "No se pudieron cargar las actividades." }, 500);
+      }
+      return respond({ activities: activities ?? [] });
+    }
+
+     if (action === "guest-questions") {
+      const { activityId } = body;
+      if (!isPositiveId(activityId)) {
+        return respond({ error: "Actividad no válida." }, 400);
+      }
+      const { data: activity, error: activityError } = await adminClient
+        .from("activities")
+        .select("id, topic_id")
+        .eq("id", activityId)
+        .eq("published", true)
+        .single();
+      if (activityError || !activity) {
+        return respond(
+          { error: "La actividad no existe o no está publicada." },
+          404,
+        );
+      }
+      const { data: topic, error: topicError } = await adminClient
+        .from("topics")
+        .select("id")
+        .eq("id", activity.topic_id)
+        .eq("active", true)
+        .single();
+      if (topicError || !topic) {
+        return respond({ error: "El tema no está disponible." }, 404);
+      }
+      const { data: questions, error: questionsError } = await adminClient
+        .from("questions")
+        .select("id, text, image_url, position, points, question_type")
+        .eq("activity_id", activity.id)
+        .order("position", { ascending: true });
+      if (questionsError) {
+        return respond({ error: "No se pudieron cargar las preguntas." }, 500);
+      }
+      if (!questions?.length) {
+        return respond(
+          { error: "Esta actividad todavía no tiene preguntas." },
+          400,
+        );
+      }
+      const questionIds = questions.map((question) => question.id);
+      const [
+        { data: options, error: optionsError },
+        { data: matchItems, error: matchItemsError },
+      ] = await Promise.all([
+        adminClient
+          .from("options")
+          .select("id, question_id, text, image_url, position")
+          .in("question_id", questionIds)
+          .order("position", { ascending: true }),
+        adminClient
+          .from("match_items")
+          .select("id, question_id, side, content, image_url, position")
+          .in("question_id", questionIds)
+          .order("position", { ascending: true }),
+      ]);
+      if (optionsError || matchItemsError) {
+        return respond({ error: "No se pudo preparar la actividad." }, 500);
+      }
+      return respond({
+        questions: questions.map((question) => ({
+          ...question,
+          options: (options ?? []).filter(
+            (option) => option.question_id === question.id
+          ),
+          matchItems: (matchItems ?? []).filter(
+            (item) => item.question_id === question.id
+          ),
+        })),
+      });
+    }
 
     // ACCIÓN START: INICIAR ACTIVIDAD
     if (action === "start") {
       const { activityId } = body;
+  
+      if (!user) {
+        return respond({ error: "Debes iniciar sesión." }, 401);
+      }
 
       if (!isPositiveId(activityId)) {
         return respond({ error: "Actividad no válida." }, 400);
@@ -160,10 +287,16 @@ Deno.serve(async (req) => {
     }
 
     // ACCIÓN SUBMIT: ENVIAR Y CALIFICAR RESPUESTAS
-    if (action === "submit") {
-      const { attemptId, answers } = body;
+    if (action === "submit" || action === "guest-submit") {
+      const isGuestSubmission = action === "guest-submit";
+      const { attemptId, activityId, answers } = body;
 
-      if (!isPositiveId(attemptId) || !Array.isArray(answers)) {
+      if (
+        (isGuestSubmission
+          ? !isPositiveId(activityId)
+          : !isPositiveId(attemptId)) ||
+        !Array.isArray(answers)
+      ) {      
         return respond({ error: "Solicitud no válida." }, 400);
       }
 
@@ -175,47 +308,84 @@ Deno.serve(async (req) => {
       }
 
       // Buscar el intento y comprobar que pertenezca al alumno.
-      const { data: attempt, error: attemptError } = await adminClient
-        .from("attempts")
-        .select("id, student_id, activity_id, status")
-        .eq("id", attemptId)
-        .eq("student_id", user.id)
-        .single();
+      let attempt: {
+        id: number | null;
+        activity_id: number;
+        status: string;
+      };
 
-      if (attemptError || !attempt) {
-        return respond({ error: "No se encontró el intento." }, 404);
-      }
+      if (isGuestSubmission) {
+        attempt = {
+          id: null,
+          activity_id: Number(activityId),
+          status: "in_progress",
+        };
+      } else {
+        if (!user) {
+          return respond({ error: "Debes iniciar sesión." }, 401);
+        }
 
-      if (attempt.status === "graded") {
-        return respond(
-          { error: "Este intento ya fue calificado." },
-          409,
-        );
-      }
+        const { data: studentAttempt, error: attemptError } = await adminClient
+          .from("attempts")
+          .select("id, student_id, activity_id, status")
+          .eq("id", attemptId)
+          .eq("student_id", user.id)
+          .single();
 
-      if (
-        attempt.status !== "in_progress" &&
-        attempt.status !== "submitted"
-      ) {
-        return respond({ error: "El estado del intento no es válido." }, 409);
+          if (attemptError || !studentAttempt) {
+          return respond({ error: "No se encontró el intento." }, 404);
+        }
+        if (studentAttempt.status === "graded") {
+          return respond(
+            { error: "Este intento ya fue calificado." },
+            409,
+          );
+        }
+        if (
+          studentAttempt.status !== "in_progress" &&
+          studentAttempt.status !== "submitted"
+        ) {
+          return respond({ error: "El estado del intento no es válido." }, 409);
+        }
+        attempt = studentAttempt;
       }
 
       // Verificar que la actividad siga existiendo.
-      const { data: activity, error: activityError } = await adminClient
+      let activityQuery = adminClient
         .from("activities")
-        .select("id, published, passing_score")
-        .eq("id", attempt.activity_id)
-        .single();
+        .select("id, topic_id, published, passing_score")
+        .eq("id", attempt.activity_id);
+      if (isGuestSubmission) {
+        activityQuery = activityQuery.eq("published", true);
+      }
+      const { data: activity, error: activityError } = await activityQuery.single();
 
       if (activityError || !activity) {
         return respond({ error: "No se encontró la actividad." }, 404);
       }
 
+      if (isGuestSubmission) {
+        const { data: topic, error: topicError } = await adminClient
+          .from("topics")
+          .select("id")
+          .eq("id", activity.topic_id)
+          .eq("active", true)
+          .single();
+        if (topicError || !topic) {
+          return respond({ error: "El tema no está disponible." }, 404);
+        }
+      }
+
       // Marcar el intento como enviado.
-      if (attempt.status === "in_progress") {
+      if (!isGuestSubmission && attempt.status === "in_progress") {
+        if (!user || attempt.id === null) {
+          return respond({ error: "No se encontró el intento." }, 404);
+        }
+
         const { error: submittedError } = await adminClient
           .from("attempts")
           .update({ status: "submitted" })
+
           .eq("id", attempt.id)
           .eq("student_id", user.id)
           .eq("status", "in_progress");
@@ -635,16 +805,18 @@ Deno.serve(async (req) => {
 
         totalScore += awardedPoints;
 
-        savedAnswers.push({
-          attempt_id: attempt.id,
-          question_id: questionId,
-          selected_option_id: selectedOptionId,
-          boolean_answer: booleanAnswer,
-          text_answer: textAnswer,
-          matching_response: storedMatchingResponse,
-          is_correct: isCorrect,
-          awarded_points: awardedPoints,
-        });
+       if (!isGuestSubmission) {
+          savedAnswers.push({
+            attempt_id: attempt.id,
+            question_id: questionId,
+            selected_option_id: selectedOptionId,
+            boolean_answer: booleanAnswer,
+            text_answer: textAnswer,
+            matching_response: storedMatchingResponse,
+            is_correct: isCorrect,
+            awarded_points: awardedPoints,
+          });
+        }
 
         questionResults.push({
           questionId,
@@ -659,37 +831,42 @@ Deno.serve(async (req) => {
       }
 
       // 8. Guardar todas las respuestas.
+      if (!isGuestSubmission) {
+        if (!user || attempt.id === null) {
+          return respond({ error: "No se encontró el intento." }, 404);
+        }
+
       const { error: saveAnswersError } = await adminClient
-        .from("attempt_answers")
-        .upsert(savedAnswers, {
-          onConflict: "attempt_id,question_id",
-        });
+          .from("attempt_answers")
+          .upsert(savedAnswers, {
+            onConflict: "attempt_id,question_id",
+          });
 
-      if (saveAnswersError) {
-        return respond(
-          { error: "No se pudieron guardar las respuestas del intento." },
-          500,
-        );
-      }
+        // 9. Guardar la calificación final.
+        if (saveAnswersError) {
+          return respond(
+            { error: "No se pudieron guardar las respuestas del intento." },
+            500,
+          );
+        }
 
-      // 9. Guardar la calificación final.
       const { error: gradeError } = await adminClient
-        .from("attempts")
-        .update({
-          score: totalScore,
-          max_score: maxScore,
-          finished_at: new Date().toISOString(),
-          status: "graded",
-        })
-        .eq("id", attempt.id)
-        .eq("student_id", user.id)
-        .eq("status", "submitted");
-
-      if (gradeError) {
-        return respond(
-          { error: "Las respuestas se guardaron, pero no se pudo finalizar la calificación. Puedes volver a enviar el intento." },
-          500,
-        );
+          .from("attempts")
+          .update({
+            score: totalScore,
+            max_score: maxScore,
+            finished_at: new Date().toISOString(),
+            status: "graded",
+          })
+          .eq("id", attempt.id)
+          .eq("student_id", user.id)
+          .eq("status", "submitted");
+        if (gradeError) {
+          return respond(
+            { error: "Las respuestas se guardaron, pero no se pudo finalizar la calificación. Puedes volver a enviar el intento." },
+            500,
+          );
+        }
       }
 
       const percentage = maxScore > 0
@@ -697,7 +874,9 @@ Deno.serve(async (req) => {
         : 0;
 
       return respond({
-        message: "Actividad calificada correctamente.",
+        message: isGuestSubmission
+          ? "Actividad calificada sin guardar el resultado."
+          : "Actividad calificada correctamente.",
         result: {
           attemptId: attempt.id,
           score: Number(totalScore.toFixed(2)),
