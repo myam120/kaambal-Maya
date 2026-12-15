@@ -23,7 +23,7 @@
   gap: 9px;
   width: 100%;
   margin-top: 12px;
-  padding: 13px;
+  padding: 10px;
   border: 1px solid #31583f;
   border-radius: 10px;
   background: #fff;
@@ -53,6 +53,7 @@
 
 .login-subtitle {
   margin: 0 0 28px;
+  font-size: 14px;
 }
 
 .login-footer {
@@ -160,5 +161,21 @@
 
   .login-logo {
     width: 140px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .login-card input {
+    background-color: #1e2621;
+    border-color: #36473c;
+    color: #eef3ee;
+  }
+
+  .login-card input::placeholder {
+    color: #96a59b;
+  }
+
+  .login-card input:focus {
+    border-color: #69a879;
+    box-shadow: 0 0 0 3px #69a87929;
   }
 }
