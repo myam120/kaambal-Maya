@@ -5,6 +5,7 @@
   place-items: center;
   padding: 24px;
   background: linear-gradient(135deg, #eef3e8, #f9f4e9);
+  color-scheme: light;
 }
 
 .login-card {
@@ -83,7 +84,8 @@
 
 .login-card input:focus {
   border-color: #477b53;
-  box-shadow: 0 0 0 3px #477b531c;
+  color: #7c877e;
+  box-shadow: 0 0 0 1px #797a791c;
 }
 
 .login-card button {
@@ -161,21 +163,5 @@
 
   .login-logo {
     width: 60%;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  .login-card input {
-    background-color: #1e2621;
-    border-color: #36473c;
-    color: #eef3ee;
-  }
-
-  .login-card input::placeholder {
-    color: #96a59b;
-  }
-
-  .login-card input:focus {
-    border-color: #69a879;
-    box-shadow: 0 0 0 3px #69a87929;
   }
 }
