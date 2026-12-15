@@ -160,7 +160,7 @@
   }
 
   .login-logo {
-    width: 140px;
+    width: 60%;
   }
 }
 @media (prefers-color-scheme: dark) {
