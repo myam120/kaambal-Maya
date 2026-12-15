@@ -29,16 +29,16 @@ const SECTIONS = [
     description: 'Números, comidas, objetos cotidianos y animales.',
   },
   {
-    id: 'vocabulario',
-    label: 'Vocabulario',
-    icon: '🗣️',
-    description: 'Administra palabras en maya, sus traducciones, pronunciaciones e imágenes.',
-  },
-  {
     id: 'actividades',
     label: 'Actividades',
     icon: '✏️',
     description: 'Crea preguntas y ejercicios por tema y nivel.',
+  },
+  {
+    id: 'vocabulario',
+    label: 'Vocabulario',
+    icon: '🗣️',
+    description: 'Administra palabras en maya, sus traducciones, pronunciaciones e imágenes.',
   },
   {
     id: 'cultura',
@@ -134,10 +134,10 @@ export default function AdminDashboard({ profile, onLogout }) {
           <Students />
         ) : active === 'temas' ? (
           <Topics />
-        ) : active === 'vocabulario' ? (
-          <Vocabulary />
         ) : active === 'actividades' ? (
           <Activities /> 
+        ) : active === 'vocabulario' ? (
+          <Vocabulary />
         ) : active === 'cultura' ? (
           <CultureManager />  
         ) : active === 'calificaciones' ? (
