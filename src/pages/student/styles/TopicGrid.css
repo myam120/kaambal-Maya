@@ -188,9 +188,9 @@
 .sd-topic-card__action {
   position: relative;
   margin-top: 14px;
-  color: var(--accent);
-  font-size: 16px;
-  font-weight: 800;
+  color: #458c40;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 
