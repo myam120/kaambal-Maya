@@ -1,3 +1,4 @@
+// AdminDashboard.jsx
 import { useState } from 'react';
 import AdminNavbar from './AdminNavbar';
 import './AdminDashboard.css';
@@ -38,6 +39,12 @@ const SECTIONS = [
     label: 'Actividades',
     icon: '✏️',
     description: 'Crea preguntas y ejercicios por tema y nivel.',
+  },
+  {
+    id: 'cultura',
+    label: 'Cultura',
+    icon: '🏛️',
+    description: 'Administra artículos y contenidos culturales sobre la lengua y tradición maya.',
   },
   {
     id: 'calificaciones',
@@ -122,8 +129,6 @@ export default function AdminDashboard({ profile, onLogout }) {
             profile={profile}
             onNavigate={setActive}
           />
-
-          <CultureManager />
         </>
         ) : active === 'alumnos' ? (
           <Students />
@@ -132,7 +137,9 @@ export default function AdminDashboard({ profile, onLogout }) {
         ) : active === 'vocabulario' ? (
           <Vocabulary />
         ) : active === 'actividades' ? (
-          <Activities />   
+          <Activities /> 
+        ) : active === 'cultura' ? (
+          <CultureManager />  
         ) : active === 'calificaciones' ? (
           <Grades />
         ) : active === 'reportes' ? (

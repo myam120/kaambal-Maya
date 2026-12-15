@@ -1,3 +1,4 @@
+// AdminNavbar.jsx
 import { useEffect, useState } from 'react';
 import logo from '../../assets/logo-kaambal.png';
 import './AdminNavbar.css';
