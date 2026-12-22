@@ -1,3 +1,4 @@
+// CultureManager.jsx
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../../services/supabase';
 import './CultureManager.css';
@@ -672,8 +673,8 @@ export default function CultureManager() {
                   <p>{article.summary || 'Sin resumen disponible.'}</p>
 
                   <span
-                    className={`culture-status ${
-                      article.active ? 'published' : 'hidden'
+                    className={`culture-admin-card__status ${
+                      article.active ? 'is-published' : 'is-hidden'
                     }`}
                   >
                     {article.active ? '● Publicada' : '● Oculta'}

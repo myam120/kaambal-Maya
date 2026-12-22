@@ -1,6 +1,16 @@
+/* =========================================
+   CULTURE MANAGER
+========================================= */
+
+.culture-manager,
+.culture-manager * {
+  box-sizing: border-box;
+}
 
 .culture-manager {
-  margin-top: 48px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 32px;
   padding: 28px;
   border: 1px solid #e2e9df;
   border-radius: 20px;
@@ -8,7 +18,6 @@
   box-shadow: 0 8px 25px #28352c08;
 }
 
-/* Encabezado */
 .culture-manager__header {
   display: flex;
   align-items: center;
@@ -17,6 +26,10 @@
   padding: 24px;
   border-radius: 16px;
   background: linear-gradient(135deg, #e7efe2, #f3efdf);
+}
+
+.culture-manager__header > div {
+  min-width: 0;
 }
 
 .culture-manager__eyebrow {
@@ -30,6 +43,7 @@
   margin: 8px 0;
   color: #31583f;
   font-size: 23px;
+  overflow-wrap: anywhere;
 }
 
 .culture-manager__header p {
@@ -39,15 +53,16 @@
 }
 
 .culture-manager__icon {
+  flex-shrink: 0;
   font-size: 48px;
 }
 
-/* Alertas */
 .culture-manager__alert {
   margin-top: 18px;
   padding: 13px 16px;
   border-radius: 10px;
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .culture-manager__alert.error {
@@ -60,8 +75,9 @@
   color: #31583f;
 }
 
-/* Editor */
 .culture-editor {
+  width: 100%;
+  min-width: 0;
   margin-top: 28px;
   padding: 24px;
   border: 1px solid #e7ebe4;
@@ -78,6 +94,11 @@
   margin-bottom: 22px;
 }
 
+.culture-editor__heading > div,
+.culture-list__heading > div {
+  min-width: 0;
+}
+
 .culture-editor__heading h3,
 .culture-list__heading h3 {
   margin: 0 0 6px;
@@ -90,9 +111,9 @@
   margin: 0;
   color: #7b857c;
   font-size: 13px;
+  line-height: 1.5;
 }
 
-/* Formulario */
 .culture-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -103,6 +124,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
   color: #3d5142;
   font-size: 13px;
   font-weight: 700;
@@ -116,6 +138,7 @@
 .culture-field select,
 .culture-field textarea {
   width: 100%;
+  min-width: 0;
   padding: 12px 14px;
   border: 1px solid #dce4d9;
   border-radius: 10px;
@@ -144,41 +167,104 @@
   color: #89948a;
   font-size: 11px;
   font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.culture-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.culture-upload__input:focus-visible + .culture-upload,
+.culture-upload__input:focus-visible ~ .culture-image-preview .culture-button {
+  outline: 3px solid #72977940;
+}
+
+.culture-upload {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 28px 16px;
+  border: 2px dashed #cbd8c8;
+  border-radius: 14px;
+  background: #fff;
+  color: #3d5142;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.culture-upload:hover {
+  border-color: #729779;
+  background: #f6faf4;
+}
+
+.culture-upload__icon {
+  font-size: 32px;
+}
+
+.culture-upload strong {
+  font-size: 14px;
+}
+
+.culture-image-preview {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
 }
 
 .culture-image-preview img {
+  display: block;
   width: 100%;
   max-height: 230px;
   border-radius: 12px;
   object-fit: cover;
 }
 
-/* Publicación */
+.culture-image-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.culture-image-preview__actions .culture-button {
+  display: inline-block;
+}
+
+.culture-button--danger {
+  color: #b54b43;
+}
+
 .culture-publish {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   color: #31583f;
   font-size: 13px;
   font-weight: 600;
 }
 
 .culture-publish input {
+  flex-shrink: 0;
   width: 17px;
   height: 17px;
   accent-color: #31583f;
 }
 
-/* Botones */
-.culture-form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
-}
-
 .culture-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
   padding: 11px 19px;
   border: none;
   border-radius: 10px;
@@ -212,12 +298,27 @@
   transform: none;
 }
 
-/* Listado */
+.culture-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 .culture-list {
+  width: 100%;
+  min-width: 0;
   margin-top: 38px;
 }
 
+.culture-list__heading {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 .culture-count {
+  flex-shrink: 0;
   padding: 7px 12px;
   border-radius: 20px;
   background: #edf3e9;
@@ -229,29 +330,36 @@
 
 .culture-articles-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+  width: 100%;
+  min-width: 0;
 }
 
 .culture-admin-card {
   display: grid;
-  grid-template-columns: 135px minmax(0, 1fr) auto;
+  grid-template-columns: 135px minmax(0, 1fr) 115px;
   align-items: center;
   gap: 18px;
+  width: 100%;
+  min-width: 0;
   padding: 15px;
   border: 1px solid #e8ece5;
   border-radius: 14px;
   background: #fff;
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s, border-color 0.2s;
 }
 
 .culture-admin-card:hover {
+  border-color: #d5e1d2;
   box-shadow: 0 5px 18px #28352c0c;
 }
 
 .culture-admin-card__image,
 .culture-admin-card__placeholder {
-  width: 135px;
-  height: 105px;
+  display: block;
+  width: 100%;
+  height: 110px;
   border-radius: 10px;
   object-fit: cover;
 }
@@ -268,6 +376,7 @@
 }
 
 .culture-admin-card__category {
+  display: inline-block;
   color: #997b4b;
   font-size: 11px;
   font-weight: 700;
@@ -278,6 +387,8 @@
   margin: 6px 0;
   color: #31583f;
   font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .culture-admin-card__info p {
@@ -288,53 +399,55 @@
   font-size: 12px;
   line-height: 1.5;
   -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
 }
 
-.culture-admin-card__actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border: 1px solid #e5eae2;
-  border-radius: 8px;
-  background: #fff;
-  color: #526353;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.culture-status {
+.culture-admin-card__status {
+  display: inline-block;
   font-size: 11px;
   font-weight: 700;
 }
 
-.culture-status.published {
+.culture-admin-card__status.is-published {
   color: #398052;
 }
 
-.culture-status.hidden {
+.culture-admin-card__status.is-hidden {
   color: #a27b3e;
 }
 
-/* Acciones */
 .culture-admin-card__actions {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  width: 100%;
+  min-width: 0;
 }
 
 .culture-admin-card__actions button {
-  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 8px;
   border: 1px solid #e5eae2;
   border-radius: 8px;
   background: #fff;
   color: #526353;
   font-size: 11px;
   font-weight: 600;
-  white-space: nowrap;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.culture-admin-card__actions button svg {
+  flex-shrink: 0;
+}
+
+.culture-admin-card__actions button span {
+  overflow-wrap: anywhere;
 }
 
 .culture-admin-card__actions button:hover {
@@ -349,7 +462,6 @@
   background: #fff0ee;
 }
 
-/* Estado vacío */
 .culture-empty {
   display: grid;
   justify-items: center;
@@ -376,150 +488,192 @@
   font-size: 13px;
 }
 
-.culture-upload__input {
-  /* oculto, pero accesible con teclado a través del label */
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
+@media (max-width: 900px) {
 
-.culture-upload__input:focus-visible + .culture-upload,
-.culture-upload__input:focus-visible ~ .culture-image-preview .culture-button {
-  outline: 3px solid #72977940;
-}
-
-.culture-upload {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 28px 16px;
-  border: 2px dashed #cbd8c8;
-  border-radius: 14px;
-  background: #fff;
-  color: #3d5142;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-}
-
-.culture-upload:hover {
-  border-color: #729779;
-  background: #f6faf4;
-}
-
-.culture-upload__icon {
-  font-size: 32px;
-}
-
-.culture-upload strong {
-  font-size: 14px;
-}
-
-.culture-image-preview {
-  display: grid;
-  gap: 10px;
-}
-
-.culture-image-preview__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.culture-image-preview__actions .culture-button {
-  display: inline-block;
-}
-
-.culture-button--danger {
-  color: #b54b43;
-}
-
-@media (max-width: 560px) {
-  .culture-image-preview__actions .culture-button {
-    flex: 1;
-    text-align: center;
-  }
-}
-
-/* Responsive */
-@media (max-width: 850px) {
   .culture-admin-card {
-    grid-template-columns: 110px minmax(0, 1fr);
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 14px;
   }
 
   .culture-admin-card__image,
   .culture-admin-card__placeholder {
-    width: 110px;
-    height: 95px;
+    height: 100px;
   }
 
   .culture-admin-card__actions {
     grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
+
 }
 
-@media (max-width: 560px) {
+@media (max-width: 650px) {
+
   .culture-manager {
-    padding: 15px;
-    margin-top: 30px;
+    padding: 18px;
+    margin-top: 24px;
   }
 
   .culture-manager__header {
-    padding: 18px;
-  }
-
-  .culture-manager__header h2 {
-    font-size: 19px;
-  }
-
-  .culture-manager__icon {
-    font-size: 34px;
+    padding: 20px;
   }
 
   .culture-editor {
-    padding: 16px;
+    padding: 18px;
   }
 
   .culture-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
-  .culture-field--full {
+  .culture-field--full,
+  .culture-publish {
     grid-column: auto;
+  }
+
+  .culture-admin-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .culture-admin-card__image,
+  .culture-admin-card__placeholder {
+    height: 50px;
+  }
+
+  .culture-admin-card__actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .culture-admin-card__actions button {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 5px;
+    font-size: 10px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .culture-manager {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .culture-manager__header {
+    align-items: flex-start;
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .culture-manager__header h2 {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .culture-manager__header p {
+    font-size: 12px;
+  }
+
+  .culture-manager__icon {
+    font-size: 29px;
+  }
+
+  .culture-editor {
+    padding: 14px;
+    margin-top: 18px;
+  }
+
+  .culture-editor__heading,
+  .culture-list__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .culture-editor__heading h3,
+  .culture-list__heading h3 {
+    font-size: 17px;
+  }
+
+  .culture-count {
+    align-self: flex-start;
   }
 
   .culture-form-actions {
     flex-direction: column-reverse;
   }
 
-  .culture-form-actions button {
+  .culture-form-actions .culture-button {
     width: 100%;
   }
 
-  .culture-editor__heading,
-  .culture-list__heading {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
   .culture-admin-card {
-    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .culture-admin-card__image,
   .culture-admin-card__placeholder {
+    height: 150px;
+  }
+
+  .culture-admin-card__info p {
+    margin-bottom: 2px;
+  }
+
+  .culture-admin-card__info h4 {
+    font-size: 15px;
+  }
+
+  .culture-admin-card__actions button {
     width: 100%;
-    height: 170px;
+    margin-top: 15px;
+    padding: 2px 3px;
+    font-size: 10px;
+  }
+
+  .culture-image-preview__actions {
+    flex-direction: column;
+  }
+
+  .culture-image-preview__actions .culture-button {
+    width: 100%;
+    text-align: center;
+  }
+
+}
+
+@media (max-width: 350px) {
+
+  .culture-manager {
+    padding: 9px;
+  }
+
+  .culture-manager__header {
+    padding: 12px;
+  }
+
+  .culture-manager__icon {
+    font-size: 24px;
+  }
+
+  .culture-admin-card__image,
+  .culture-admin-card__placeholder {
+    height: 145px;
   }
 
   .culture-admin-card__actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .culture-admin-card__actions button {
+    flex-direction: row;
+    min-height: 20px;
+  }
+
 }
