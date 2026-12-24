@@ -1,4 +1,4 @@
-
+// QuestionEditor.jsx
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../../services/supabase';
 import './QuestionEditor.css';
@@ -79,7 +79,7 @@ export default function QuestionEditor({ activity, onBack }) {
     try {
       const { data, error: queryError } = await supabase
         .from('questions')
-        .select('id, text, position, points')
+        .select('id, text, position, points, question_type')
         .eq('activity_id', activity.id)
         .order('position', { ascending: true });
 
@@ -232,6 +232,8 @@ export default function QuestionEditor({ activity, onBack }) {
               );
 
               return {
+                leftId: leftItem.id,
+                rightId: rightItem?.id,
                 left: leftItem.content,
                 right: rightItem?.content ?? '',
               };
@@ -287,6 +289,55 @@ export default function QuestionEditor({ activity, onBack }) {
       .eq('question_id', questionId);
 
     if (itemsError) throw itemsError;
+  }
+
+  async function contarRespuestas(column, values) {
+    if (values.length === 0) return 0;
+    const { count, error } = await supabase
+      .from('attempt_answers')
+      .select('*', { count: 'exact', head: true })
+      .in(column, values);
+    if (error) throw error;
+    return count ?? 0;
+  }
+
+  // Actualiza si ya tiene id; si no, inserta
+  async function guardarFila(table, id, row) {
+    const query = id
+      ? supabase.from(table).update(row).eq('id', id)
+      : supabase.from(table).insert(row);
+    const { data, error } = await query.select('id').single();
+    if (error) throw error;
+    return data.id;
+  }
+
+  async function guardarRespuesta(questionId, valores) {
+    const row = {
+      correct_option_id: null,
+      correct_boolean: null,
+      correct_text: null,
+      ...valores,
+    };
+    const { data, error } = await supabase
+      .from('question_answers')
+      .update(row)
+      .eq('question_id', questionId)
+      .select('question_id');
+    if (error) throw error;
+
+    if (data.length === 0) {
+      const { error: insertError } = await supabase
+        .from('question_answers')
+        .insert({ question_id: questionId, ...row });
+      if (insertError) throw insertError;
+    }
+  }
+
+  async function borrarSobrantes(table, questionId, conservar) {
+    let query = supabase.from(table).delete().eq('question_id', questionId);
+    if (conservar.length) query = query.not('id', 'in', `(${conservar.join(',')})`);
+    const { error } = await query;
+    if (error) throw error;
   }
 
   async function handleSubmit(event) {
@@ -372,138 +423,104 @@ export default function QuestionEditor({ activity, onBack }) {
 
     try {
       let questionId = form.id;
+      const datos = {
+        text: questionText,
+        points,
+        question_type: selectedQuestionType,
+      };
 
       if (questionId) {
-        const { error: updateError } = await supabase
-          .from('questions')
-          .update({
-            text: questionText,
-            points,
-            question_type: selectedQuestionType,
-          })
-          .eq('id', questionId);
-
-        if (updateError) throw updateError;
-
-        await removeExistingAnswerData(questionId);
-      } else {
-        const { data: insertedQuestion, error: insertError } = await supabase
-          .from('questions')
-          .insert({
-            activity_id: activity.id,
-            text: questionText,
-            position: questions.length + 1,
-            points,
-            question_type: selectedQuestionType,
-          })
-          .select('id')
-          .single();
-
-        if (insertError) throw insertError;
-
-        questionId = insertedQuestion.id;
-      }
-
-      if (multipleChoice) {
-        const optionRows = cleanOptions.map((text, index) => ({
-          question_id: questionId,
-          text,
-          position: index + 1,
-        }));
-
-        const { data: insertedOptions, error: optionsError } = await supabase
+        // Verificar ANTES de modificar nada
+        const { data: actuales, error: actualesError } = await supabase
           .from('options')
-          .insert(optionRows)
-          .select('id, position');
+          .select('id')
+          .eq('question_id', questionId);
+        if (actualesError) throw actualesError;
 
-        if (optionsError) throw optionsError;
+        const quedan = multipleChoice ? form.options.map((o) => o.id) : [];
+        const quitadas = actuales
+          .map((o) => o.id)
+          .filter((id) => !quedan.includes(id));
 
-        const correctIndex = Number(form.correctOptionIndex);
-        const correctOption = insertedOptions.find(
-          (option) => option.position === correctIndex + 1
-        );
-
-        if (!correctOption) {
-          throw new Error('No se pudo identificar la opción correcta.');
+        if (await contarRespuestas('selected_option_id', quitadas)) {
+          throw new Error(
+            'No puedes quitar una opción que los alumnos ya eligieron ni cambiar el formato de esta pregunta.'
+          );
         }
 
-        const { error: answerError } = await supabase
-          .from('question_answers')
-          .insert({
-            question_id: questionId,
-            correct_option_id: correctOption.id,
-            correct_boolean: null,
-            correct_text: null,
-          });
-
-        if (answerError) throw answerError;
-      } else if (isTrueFalse) {
-        const { error: answerError } = await supabase
-          .from('question_answers')
-          .insert({
-            question_id: questionId,
-            correct_option_id: null,
-            correct_boolean: form.correctBoolean === 'true',
-            correct_text: null,
-          });
-
-        if (answerError) throw answerError;
-      } else if (isMatching) {
-        const leftRows = cleanPairs.map((pair, index) => ({
-          question_id: questionId,
-          side: 'left',
-          content: pair.left,
-          position: index + 1,
-        }));
-
-        const rightRows = cleanPairs.map((pair, index) => ({
-          question_id: questionId,
-          side: 'right',
-          content: pair.right,
-          position: index + 1,
-        }));
-
-        const { data: insertedLeft, error: leftError } = await supabase
-          .from('match_items')
-          .insert(leftRows)
-          .select('id, position');
-
-        if (leftError) throw leftError;
-
-        const { data: insertedRight, error: rightError } = await supabase
-          .from('match_items')
-          .insert(rightRows)
-          .select('id, position');
-
-        if (rightError) throw rightError;
-
-        const rightByPosition = new Map(
-          insertedRight.map((item) => [item.position, item.id])
-        );
-
-        const answerRows = insertedLeft.map((leftItem) => ({
-          question_id: questionId,
-          left_item_id: leftItem.id,
-          right_item_id: rightByPosition.get(leftItem.position),
-        }));
-
-        const { error: matchAnswersError } = await supabase
-          .from('match_answers')
-          .insert(answerRows);
-
-        if (matchAnswersError) throw matchAnswersError;
-      } else if (isTextAnswer) {
-        const { error: answerError } = await supabase
-          .from('question_answers')
-          .insert({
-            question_id: questionId,
-            correct_option_id: null,
-            correct_boolean: null,
-            correct_text: form.correctText.trim(),
-          });
-
-        if (answerError) throw answerError;
+        await guardarFila('questions', questionId, datos);
+      } else {
+        questionId = await guardarFila('questions', null, {
+          ...datos,
+          activity_id: activity.id,
+          position: questions.length + 1,
+        });
       }
+
+      const optionIds = [];
+      const itemIds = [];
+
+      const { error: parejasError } = await supabase
+        .from('match_answers')
+        .delete()
+        .eq('question_id', questionId);
+      if (parejasError) throw parejasError;
+
+      if (multipleChoice) {
+        for (const [i, text] of cleanOptions.entries()) {
+          optionIds.push(
+            await guardarFila('options', form.options[i].id, {
+              question_id: questionId,
+              text,
+              position: i + 1,
+            })
+          );
+        }
+        await guardarRespuesta(questionId, {
+          correct_option_id: optionIds[Number(form.correctOptionIndex)],
+        });
+      } else if (isTrueFalse) {
+        await guardarRespuesta(questionId, {
+          correct_boolean: form.correctBoolean === 'true',
+        });
+      } else if (isTextAnswer) {
+        await guardarRespuesta(questionId, {
+          correct_text: form.correctText.trim(),
+        });
+      } else if (isMatching) {
+        const { error: respuestaError } = await supabase
+          .from('question_answers')
+          .delete()
+          .eq('question_id', questionId);
+        if (respuestaError) throw respuestaError;
+
+        for (const [i, pair] of cleanPairs.entries()) {
+          const base = { question_id: questionId, position: i + 1 };
+          const leftId = await guardarFila('match_items', form.pairs[i].leftId, {
+            ...base,
+            side: 'left',
+            content: pair.left,
+          });
+          const rightId = await guardarFila('match_items', form.pairs[i].rightId, {
+            ...base,
+            side: 'right',
+            content: pair.right,
+          });
+          itemIds.push(leftId, rightId);
+
+          const { error: matchError } = await supabase
+            .from('match_answers')
+            .insert({
+              question_id: questionId,
+              left_item_id: leftId,
+              right_item_id: rightId,
+            });
+          if (matchError) throw matchError;
+        }
+      }
+
+      await borrarSobrantes('options', questionId, optionIds);
+      await borrarSobrantes('match_items', questionId, itemIds);
 
       setShowForm(false);
       setForm(emptyQuestion());
@@ -511,7 +528,7 @@ export default function QuestionEditor({ activity, onBack }) {
         form.id ? 'Pregunta actualizada.' : 'Pregunta creada correctamente.'
       );
 
-     await loadQuestions(true);
+      await loadQuestions(true);
     } catch (err) {
       console.error('Error al guardar pregunta:', err);
       setError(
@@ -535,6 +552,9 @@ export default function QuestionEditor({ activity, onBack }) {
     setSuccess('');
 
     try {
+      if (await contarRespuestas('question_id', [question.id])) {
+        throw new Error('No se puede eliminar: los alumnos ya respondieron esta pregunta.');
+      }
       await removeExistingAnswerData(question.id);
 
       const { error: deleteError } = await supabase

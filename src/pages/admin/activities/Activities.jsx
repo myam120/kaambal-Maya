@@ -1,5 +1,5 @@
-
-import { useEffect, useState } from 'react';
+// Activities.jsx
+import { Fragment, useEffect, useState } from 'react';
 import { supabase } from '../../../services/supabase';
 import QuestionEditor from './QuestionEditor';
 import './Activities.css';
@@ -100,7 +100,7 @@ export default function Activities() {
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('todos');
-  const [topicFilter, setTopicFilter] = useState('todos');
+  const [selectedTopicId, setSelectedTopicId] = useState(null);
 
   useEffect(() => {
     loadData();
@@ -380,8 +380,35 @@ export default function Activities() {
     await loadData();
   }
 
+  async function handleDeleteActivity(activity) {
+    const confirmed = window.confirm(
+      `¿Eliminar la actividad "${activity.title}" y todas sus preguntas? No se puede deshacer.`
+    );
+    if (!confirmed) return;
+
+    setError('');
+    setSuccess('');
+
+    const { error: deleteError } = await supabase.rpc('eliminar_actividad', {
+      p_id: String(activity.id),
+    });
+
+    if (deleteError) {
+      console.error('Error al eliminar actividad:', deleteError);
+      setError(
+        deleteError.code === '23503'
+          ? 'No se puede eliminar porque tiene registros de alumnos. Puedes retirar su publicación.'
+          : deleteError.message
+      );
+      return;
+    }
+
+    await loadData();
+    setSuccess('Actividad eliminada.');
+  }
+
   function openForm() {
-    setForm({ ...EMPTY_FORM });
+    setForm({ ...EMPTY_FORM, topic_id: selectedTopicId ?? '' });
     setFormError('');
     setError('');
     setSuccess('');
@@ -511,25 +538,51 @@ export default function Activities() {
     }
   }
 
-  const filteredActivities = activities.filter((activity) => {
-    const term = search.trim().toLowerCase();
+  const term = search.trim().toLowerCase();
 
-    const matchesSearch =
-      !term ||
-      activity.title?.toLowerCase().includes(term) ||
-      activity.topics?.title?.toLowerCase().includes(term);
+  const matchesStatus = (activity) =>
+    statusFilter === 'todos' ||
+    (statusFilter === 'publicadas' && activity.published) ||
+    (statusFilter === 'borradores' && !activity.published);
 
-    const matchesStatus =
-      statusFilter === 'todos' ||
-      (statusFilter === 'publicadas' && activity.published) ||
-      (statusFilter === 'borradores' && !activity.published);
+  const matchesTitle = (item) => (item.title ?? '').toLowerCase().includes(term);
 
-    const matchesTopic =
-      topicFilter === 'todos' ||
-      String(activity.topic_id) === topicFilter;
-
-    return matchesSearch && matchesStatus && matchesTopic;
+  // Incluye temas 
+  const allTopics = [...topics];
+  activities.forEach((activity) => {
+    if (!allTopics.some((topic) => topic.id === activity.topic_id)) {
+      allTopics.push({
+        id: activity.topic_id,
+        title: activity.topics?.title ?? 'Sin tema',
+      });
+    }
   });
+
+  const topicList = allTopics.map((topic) => ({
+    ...topic,
+    list: activities.filter((activity) => activity.topic_id === topic.id),
+  }));
+
+  const topicCards = topicList.filter(
+    (topic) =>
+      (statusFilter === 'todos' && matchesTitle(topic)) ||
+      topic.list.some(
+        (activity) =>
+          matchesStatus(activity) &&
+          (matchesTitle(topic) || matchesTitle(activity))
+      )
+  );
+
+  const selectedTopic = topicList.find(
+    (topic) => String(topic.id) === selectedTopicId
+  );
+
+  const levelOrder = (activity) =>
+    levels.findIndex((level) => level.id === activity.level_id);
+
+  const filteredActivities = (selectedTopic?.list ?? [])
+    .filter((activity) => matchesStatus(activity) && matchesTitle(activity))
+    .sort((a, b) => levelOrder(a) - levelOrder(b));
 
  const publishedCount = activities.filter(
   (activity) => activity.published
@@ -632,19 +685,6 @@ if (editingActivity) {
         </div>
 
         <select
-          value={topicFilter}
-          onChange={(event) => setTopicFilter(event.target.value)}
-          aria-label="Filtrar por tema"
-        >
-          <option value="todos">Todos los temas</option>
-          {topics.map((topic) => (
-            <option key={topic.id} value={String(topic.id)}>
-              {topic.title}
-            </option>
-          ))}
-        </select>
-
-        <select
           value={statusFilter}
           onChange={(event) => setStatusFilter(event.target.value)}
           aria-label="Filtrar por publicación"
@@ -655,20 +695,61 @@ if (editingActivity) {
         </select>
       </div>
 
+      {selectedTopic && (
+        <div className="activities-topic-header">
+          <button
+            type="button"
+            className="activities-action-button"
+            onClick={() => {
+              setSelectedTopicId(null);
+              setSearch('');
+            }}
+          >
+            ← Volver a temas
+          </button>
+          <h2>{selectedTopic.title}</h2>
+        </div>
+      )}
+
       {loading ? (
         <div className="activities-empty">
-          Cargando actividades...
+          Cargando temas...
         </div>
-      ) : filteredActivities.length === 0 ? (
+        ) : !selectedTopic ? (
+          topicCards.length === 0 ? (
+            <div className="activities-empty">No se encontraron temas.</div>
+          ) : (
+            <div className="activities-grid">
+              {topicCards.map((topic) => (
+                <button
+                  type="button"
+                  key={topic.id}
+                  className="activities-card activities-topic-card"
+                  onClick={() => {
+                    setSelectedTopicId(String(topic.id));
+                    setSearch('');
+                  }}
+                >
+                  <strong>{topic.title}</strong>
+                  <span>{topic.list.length} actividad(es)</span>
+                  <small>
+                    {topic.list.filter((a) => a.published).length} publicada(s) ·{' '}
+                    {topic.list.filter((a) => !a.published).length} borrador(es)
+                  </small>
+                </button>
+              ))}
+            </div>
+          )
+        ) : filteredActivities.length === 0 ? (
         <div className="activities-empty">
           <span aria-hidden="true">✏️</span>
           <h2>
-            {activities.length === 0
+            {selectedTopic.list.length === 0
               ? 'Todavía no hay actividades'
               : 'No se encontraron actividades'}
           </h2>
           <p>
-            {activities.length === 0
+            {selectedTopic.list.length === 0
               ? 'Cuando crees una actividad, aparecerá aquí.'
               : 'Prueba con otra búsqueda o modifica los filtros.'}
           </p>
@@ -682,14 +763,19 @@ if (editingActivity) {
         </div>
       ) : (
         <div className="activities-grid">
-          {filteredActivities.map((activity) => {
+         {filteredActivities.map((activity, index) => {
             const type = getType(activity.activity_types?.code);
+            const newLevel =
+              activity.level_id !== filteredActivities[index - 1]?.level_id;
 
             return (
-              <article
-                className="activities-card"
-                key={activity.id}
-              >
+             <Fragment key={activity.id}>
+              {newLevel && (
+                <h3 className="activities-level-title">
+                  {activity.levels?.name ?? 'Sin nivel'}
+                </h3>
+              )}
+              <article className="activities-card">
                 <div className="activities-card-top">
                   <span className="activities-card-icon">
                     {type?.icon ?? '📝'}
@@ -785,9 +871,17 @@ if (editingActivity) {
                           )}
                         </button>
                       </div>
-              </article>
-            );
-          })}
+                      <button
+                        type="button"
+                        className="activities-delete-button"
+                        onClick={() => handleDeleteActivity(activity)}
+                      >
+                        Eliminar actividad
+                      </button>
+                    </article>
+                </Fragment>
+              );
+            })}
         </div>
       )}
 

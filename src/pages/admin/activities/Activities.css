@@ -1,4 +1,4 @@
-
+/* Activities.css */
 .activities-page {
   color: #28352c;
 }
@@ -478,7 +478,8 @@
 .activities-card-actions {
   display: flex;
   gap: 10px;
-  margin-top: 18px;
+  height: 100px;
+  margin-top: 15px;
   padding-top: 16px;
   border-top: 1px solid #edf0e9;
 }
@@ -588,7 +589,7 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 36px;
+  height: 50px;
   padding: 0 14px;
   border: 1px solid #d3dfd2;
   border-radius: 9px;
@@ -619,6 +620,56 @@
 /* Volver: compacto, arriba del editor */
 .activities-back-button {
   margin-bottom: 24px;
+}
+
+.activities-topic-card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: #6d796f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.activities-topic-card strong {
+  color: #31583f;
+  font-size: 20px;
+}
+
+.activities-topic-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.activities-topic-header h2 {
+  margin: 0;
+  color: #31583f;
+}
+
+.activities-level-title {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #31583f;
+}
+
+.activities-delete-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 6px;
+  border: 1px solid #efc4c0;
+  border-radius: 9px;
+  background: #fff;
+  color: #a32f27;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activities-delete-button:hover {
+  background: #fff1ef;
 }
 
 @media (max-width: 600px) {
